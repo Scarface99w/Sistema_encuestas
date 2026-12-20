@@ -1,0 +1,1195 @@
+/* Estilos compartidos de las pantallas de autenticación
+   (login, registro, recuperar y reset de contraseña).
+   Reproduce el diseño de las capturas: fondo gris claro, tarjeta
+   blanca centrada, acento en azul/índigo. */
+
+:root {
+    --color-primary: #4338ca;
+    --color-primary-hover: #372aa3;
+    --color-bg: #f3f4f6;
+    --color-card-bg: #ffffff;
+    --color-text: #111827;
+    --color-text-secondary: #6b7280;
+    --color-border: #e5e7eb;
+    --color-error-bg: #fef2f2;
+    --color-error-border: #fecaca;
+    --color-error-text: #b91c1c;
+    --color-exito-bg: #f0fdf4;
+    --color-exito-border: #bbf7d0;
+    --color-exito-text: #15803d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+/* Página de auth: centra la tarjeta vertical y horizontalmente */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.auth-card {
+    background: var(--color-card-bg);
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+    padding: 40px;
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    text-decoration: none;
+    color: inherit;
+    width: fit-content;
+}
+
+.auth-logo-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.auth-logo-texto {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.auth-card h1 {
+    font-size: 1.5rem;
+    margin: 0 0 8px;
+}
+
+.auth-subtexto {
+    color: var(--color-text-secondary);
+    margin: 0 0 28px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 6px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.15s;
+    font-family: inherit;
+}
+
+.campo input:focus {
+    border-color: var(--color-primary);
+}
+
+.enlace-derecha {
+    text-align: right;
+    margin: -8px 0 20px;
+}
+
+.enlace {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.enlace:hover {
+    text-decoration: underline;
+}
+
+.boton-primario {
+    width: 100%;
+    padding: 12px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+}
+
+.boton-primario:hover {
+    background: var(--color-primary-hover);
+}
+
+.boton-primario:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-pie {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.auth-volver {
+    text-align: center;
+    margin-top: 24px;
+}
+
+/* Mensajes de error/éxito: ocultos por defecto, el JS los muestra
+   agregando la clase .visible cuando hay algo que reportar */
+.mensaje-error,
+.mensaje-exito {
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+    margin-bottom: 18px;
+    display: none;
+}
+
+.mensaje-error {
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
+    border: 1px solid var(--color-error-border);
+}
+
+.mensaje-exito {
+    background: var(--color-exito-bg);
+    color: var(--color-exito-text);
+    border: 1px solid var(--color-exito-border);
+}
+
+.mensaje-error.visible,
+.mensaje-exito.visible {
+    display: block;
+}
+
+/* ==========================================================
+   Layout de la app (sidebar + contenido): index.html y las
+   demás páginas internas (mis-encuestas, responder, etc.)
+   ========================================================== */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    align-items: stretch;
+}
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--color-card-bg);
+    border-right: 1px solid var(--color-border);
+    padding: 24px 20px;
+}
+
+.sidebar-logo {
+    margin-bottom: 28px;
+}
+
+.sidebar-seccion {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin: 22px 0 8px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.sidebar-item-activo {
+    background: #eef2ff;
+    color: var(--color-primary);
+}
+
+.sidebar-punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-border);
+    flex-shrink: 0;
+}
+
+.sidebar-punto-activo {
+    background: var(--color-primary);
+}
+
+/* ---------- Contenido principal ---------- */
+
+.contenido {
+    flex: 1;
+    padding: 32px 40px;
+}
+
+.contenido-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.contenido-header h1 {
+    font-size: 1.75rem;
+    margin: 0 0 6px;
+}
+
+.contenido-subtexto {
+    color: var(--color-text-secondary);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* ---------- Botones de sesión en el header (sin sesión) ---------- */
+
+/* margin-left: auto la mantiene pegada a la derecha del header incluso
+   cuando .contenido-header hace flex-wrap (pantallas angostas): con
+   justify-content:space-between, un elemento que queda SOLO en su
+   propia línea (el título ya se fue a la línea de arriba) se recarga
+   a la izquierda por default — eso es lo que sacaba el menú del
+   avatar (position:absolute; right:0 relativo a este contenedor) casi
+   entero fuera de la pantalla hacia la izquierda en 414px. No era el
+   sidebar (que sí pasó a position:fixed en los cambios de responsive,
+   pero vive en un subárbol del DOM totalmente aparte, sin ninguna
+   relación de posicionamiento con este menú) sino este colapso del
+   flex-wrap. */
+.zona-sesion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.boton-secundario {
+    padding: 10px 18px;
+    background: #fff;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.boton-secundario:hover {
+    background: #f9fafb;
+}
+
+.boton-primario-chico {
+    padding: 10px 18px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-block;
+    font-family: inherit;
+}
+
+.boton-primario-chico:hover {
+    background: var(--color-primary-hover);
+}
+
+/* ---------- Avatar + menú de usuario (header, con sesión) ---------- */
+
+.avatar-menu {
+    position: relative;
+}
+
+.avatar-circulo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+}
+
+.avatar-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    min-width: 210px;
+    padding: 6px;
+    display: none;
+    z-index: 10;
+}
+
+.avatar-dropdown.visible {
+    display: block;
+}
+
+.avatar-dropdown-info {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 6px;
+}
+
+.avatar-dropdown-nombre {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.avatar-dropdown-email {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+.avatar-dropdown-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #dc2626;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.avatar-dropdown-item:hover {
+    background: #fef2f2;
+}
+
+/* ---------- Tarjetas de encuestas ---------- */
+
+.grid-encuestas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-encuesta {
+    background: var(--color-card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-encuesta h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+}
+
+.tarjeta-encuesta p {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin: 0 0 20px;
+    flex-grow: 1;
+}
+
+.tarjeta-encuesta-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.tarjeta-encuesta-preguntas {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.texto-vacio {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    grid-column: 1 / -1;
+}
+
+/* ==========================================================
+   responder.html: tarjeta de la encuesta que se está respondiendo,
+   una pregunta a la vez
+   ========================================================== */
+
+.contenido-centrado {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 60px;
+}
+
+.tarjeta-responder {
+    background: var(--color-card-bg);
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+    padding: 40px;
+    width: 100%;
+    max-width: 640px;
+}
+
+.progreso-titulo {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin: 0 0 10px;
+}
+
+.barra-progreso {
+    height: 8px;
+    background: var(--color-border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.barra-progreso-relleno {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+}
+
+.pregunta-contador {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin: 0 0 6px;
+}
+
+.pregunta-texto {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 24px;
+    line-height: 1.35;
+}
+
+.opciones {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+}
+
+.opcion-radio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.opcion-radio.seleccionada {
+    border-color: var(--color-primary);
+    background: #eef2ff;
+}
+
+.opcion-radio input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.opcion-radio.seleccionada input[type="radio"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    box-shadow: inset 0 0 0 3px #fff;
+}
+
+.escala-opciones {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.escala-boton {
+    flex: 1;
+    padding: 14px 0;
+    text-align: center;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--color-text);
+}
+
+.escala-boton.seleccionada {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.textarea-respuesta {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+.textarea-respuesta:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.responder-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.boton-atras {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 10px 4px;
+    font-family: inherit;
+}
+
+.boton-atras:hover {
+    color: var(--color-text);
+}
+
+.boton-atras:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.respuesta-error {
+    color: var(--color-error-text);
+    font-size: 0.85rem;
+    margin: 0 0 4px;
+    min-height: 1em;
+}
+
+/* ==========================================================
+   crear-encuesta.html: editor de encuestas (crear y editar)
+   ========================================================== */
+
+.enlace-volver {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.enlace-volver:hover {
+    color: var(--color-primary);
+}
+
+/* Tarjeta blanca genérica del editor: la usan tanto el bloque de
+   título/descripción como cada tarjeta de pregunta */
+.tarjeta-editor {
+    background: var(--color-card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+/* Título/descripción sin borde visible salvo al enfocarlos, para que
+   se vean como texto normal en vez de un formulario tradicional */
+.input-titulo-encuesta {
+    display: block;
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--color-text);
+    margin-bottom: 6px;
+    padding: 4px 0;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+.input-descripcion-encuesta {
+    display: block;
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--color-text-secondary);
+    resize: none;
+    background: transparent;
+    padding: 4px 0;
+    box-sizing: border-box;
+}
+
+.input-titulo-encuesta:focus,
+.input-descripcion-encuesta:focus {
+    box-shadow: 0 1px 0 0 var(--color-primary);
+}
+
+.pregunta-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.pregunta-editor-numero {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.boton-eliminar {
+    background: none;
+    border: none;
+    color: #dc2626;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+}
+
+.boton-eliminar:hover {
+    text-decoration: underline;
+}
+
+.input-texto-pregunta {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    margin-bottom: 14px;
+    box-sizing: border-box;
+}
+
+.input-texto-pregunta:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.fila-tipo-pregunta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 12px;
+}
+
+.fila-tipo-pregunta label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.select-tipo-pregunta {
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: #fff;
+    cursor: pointer;
+    color: var(--color-text);
+}
+
+.fila-opcion-editor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.punto-opcion {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.fila-opcion-editor input {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.fila-opcion-editor input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.boton-quitar-opcion {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 6px;
+    flex-shrink: 0;
+    font-family: inherit;
+}
+
+.boton-quitar-opcion:hover {
+    color: #dc2626;
+}
+
+.boton-agregar-punteado {
+    width: 100%;
+    padding: 10px;
+    background: none;
+    border: 1px dashed var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.boton-agregar-punteado:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.escala-preview {
+    display: flex;
+    gap: 10px;
+}
+
+.escala-preview span {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.abierta-preview {
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-style: italic;
+    background: #f9fafb;
+}
+
+/* ==========================================================
+   mis-encuestas.html: panel del creador
+   ========================================================== */
+
+/* Banner oscuro del encabezado: "PANEL DE CREADOR" (eyebrow) +
+   "Mis encuestas" + botón "+ Nueva encuesta" */
+.panel-creador-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: #111827;
+    border-radius: 12px;
+    padding: 26px 32px;
+    margin-bottom: 28px;
+}
+
+.panel-creador-eyebrow {
+    color: #a5b4fc;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.panel-creador-header h1 {
+    color: #fff;
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+.grid-mis-encuestas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-mia {
+    background: var(--color-card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-mia-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.badge-estado {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-activa {
+    background: var(--color-exito-bg);
+    color: var(--color-exito-text);
+    border: 1px solid var(--color-exito-border);
+}
+
+.badge-borrador {
+    background: #f3f4f6;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+}
+
+.badge-cerrada {
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
+    border: 1px solid var(--color-error-border);
+}
+
+.tarjeta-mia h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+}
+
+.tarjeta-mia-meta {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    margin: 0 0 20px;
+    flex-grow: 1;
+}
+
+.tarjeta-mia-pie {
+    display: flex;
+    gap: 10px;
+}
+
+.tarjeta-mia-pie a,
+.tarjeta-mia-pie button {
+    flex: 1;
+    text-align: center;
+}
+
+/* Estado vacío: sin encuestas creadas todavía */
+.estado-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--color-text-secondary);
+}
+
+.estado-vacio p {
+    margin: 0 0 18px;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================
+   resultados.html: resumen de respuestas de una encuesta
+   ========================================================== */
+
+.resultados-header {
+    margin-bottom: 28px;
+}
+
+.resultados-header h1 {
+    font-size: 1.5rem;
+    margin: 10px 0 6px;
+}
+
+.resultados-total {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 14px 0 0;
+}
+
+/* Tarjeta blanca por pregunta, mismo look que .tarjeta-editor */
+.tarjeta-pregunta-resultado {
+    background: var(--color-card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.pregunta-resultado-titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+.pregunta-resultado-tipo {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+/* Una fila de barra por opción/valor: etiqueta a la izquierda, barra
+   al centro, conteo a la derecha */
+.barra-resultado-fila {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.barra-resultado-fila:last-child {
+    margin-bottom: 0;
+}
+
+.barra-resultado-label {
+    width: 150px;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    color: var(--color-text);
+}
+
+.barra-resultado-track {
+    flex: 1;
+    height: 18px;
+    background: #eef2ff;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barra-resultado-fill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.barra-resultado-count {
+    width: 34px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+}
+
+/* Preguntas abiertas: contador arriba + una tarjeta gris por respuesta */
+.abierta-resultado-contador {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: -12px 0 14px;
+}
+
+.tarjeta-respuesta-abierta {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.tarjeta-respuesta-abierta:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================
+   Responsive (pantallas angostas, ej. celular)
+   ========================================================== */
+
+/* No existía NINGÚN @media en todo el archivo hasta esta sección: el
+   sidebar de ancho fijo (.sidebar, 260px) nunca se ocultaba en
+   ninguna página, index.html incluida — lo que hacía que se viera
+   "menos roto" ahí era solo que su contenido (una grilla de tarjetas)
+   es más angosto que el de mis-encuestas/crear-encuesta/responder, no
+   que tuviera una regla especial. Como las 8 páginas comparten estas
+   mismas clases (.app-layout/.sidebar/.contenido) desde un único
+   style.css, un solo bloque aquí las arregla todas a la vez.
+
+   El sidebar pasa a ser un panel deslizante (position: fixed +
+   translateX) en vez de participar del flex de .app-layout: así
+   .contenido ocupa solo el ancho de .app-layout menos el propio
+   sidebar cuando estaba en flujo normal, pero al sacarlo del flujo
+   con position:fixed, .contenido queda como único hijo del flex y
+   automáticamente usa el 100% del ancho — sin necesitar un
+   margin-left calculado a mano. El botón hamburguesa, el botón ✕
+   dentro del panel, y el fondo oscuro para cerrar con un clic afuera
+   los inyecta js/sidebar.js (ver ese archivo) en cualquier página que
+   tenga un .sidebar; aquí solo se define su apariencia. */
+.boton-hamburguesa {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 90;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-cerrar {
+    display: none;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.15rem;
+    line-height: 1;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    padding: 6px;
+}
+
+.sidebar-fondo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.45);
+    z-index: 95;
+}
+
+.sidebar-fondo.visible {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .boton-hamburguesa {
+        display: flex;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 260px;
+        max-width: 80vw;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        z-index: 100;
+        overflow-y: auto;
+    }
+
+    .sidebar.sidebar-abierto {
+        transform: translateX(0);
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-cerrar {
+        display: block;
+    }
+
+    /* padding-top más grande que el resto para dejarle espacio fijo
+       al botón hamburguesa (42px + 16px de margen) y que nunca quede
+       encima del título de la página */
+    .contenido {
+        padding: 74px 20px 20px;
+    }
+
+    /* Las páginas de auth (login/registro/recuperar/reset) no usan
+       .sidebar (son una tarjeta centrada aparte, sin hamburguesa),
+       pero igual se les reduce el padding para que la tarjeta no
+       quede pegada al borde de la pantalla en un celular */
+    .auth-page {
+        padding: 16px;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+}

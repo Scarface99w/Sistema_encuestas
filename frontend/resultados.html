@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados — Encuestas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="auth-logo sidebar-logo">
+            <span class="auth-logo-icon"></span>
+            <span class="auth-logo-texto">Encuestas</span>
+        </a>
+
+        <p class="sidebar-seccion">Explorar encuestas</p>
+        <nav>
+            <a href="index.html" class="sidebar-item">
+                <span class="sidebar-punto"></span>
+                Todas las encuestas
+            </a>
+        </nav>
+
+        <!-- resultados.js solo confirma que hay sesión (si no, esta
+             página redirige a login.html antes de llegar a este punto),
+             así que esta sección no necesita ocultarse dinámicamente
+             como en index.html/responder.html -->
+        <p class="sidebar-seccion">Mis encuestas</p>
+        <nav>
+            <a href="mis-encuestas.html" class="sidebar-item sidebar-item-activo">
+                <span class="sidebar-punto sidebar-punto-activo"></span>
+                Panel de creador
+            </a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+        <!-- resultados.js llena esto: encabezado (título/descripción/
+             total de respuestas) + una tarjeta por pregunta, o un
+             mensaje de error si algo falla (encuesta ajena, no existe) -->
+        <div id="zona-resultados">
+            <p class="texto-vacio">Cargando resultados...</p>
+        </div>
+    </main>
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/resultados.js"></script>
+</body>
+</html>

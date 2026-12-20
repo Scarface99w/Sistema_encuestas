@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis encuestas — Encuestas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="auth-logo sidebar-logo">
+            <span class="auth-logo-icon"></span>
+            <span class="auth-logo-texto">Encuestas</span>
+        </a>
+
+        <p class="sidebar-seccion">Explorar encuestas</p>
+        <nav>
+            <a href="index.html" class="sidebar-item">
+                <span class="sidebar-punto"></span>
+                Todas las encuestas
+            </a>
+        </nav>
+
+        <!-- mis-encuestas.js solo confirma que hay sesión (si no, esta
+             página redirige a login.html antes de llegar a este punto),
+             así que esta sección no necesita ocultarse dinámicamente
+             como en las demás páginas -->
+        <p class="sidebar-seccion">Mis encuestas</p>
+        <nav>
+            <a href="mis-encuestas.html" class="sidebar-item sidebar-item-activo">
+                <span class="sidebar-punto sidebar-punto-activo"></span>
+                Panel de creador
+            </a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+        <div class="panel-creador-header">
+            <div>
+                <p class="panel-creador-eyebrow">Panel de creador</p>
+                <h1>Mis encuestas</h1>
+            </div>
+            <a href="crear-encuesta.html" class="boton-primario-chico">+ Nueva encuesta</a>
+        </div>
+
+        <!-- mis-encuestas.js lo usa para avisar si publicar/cerrar una
+             encuesta falla, sin taparse por encima de la grilla -->
+        <p class="mensaje-error" id="error-accion"></p>
+
+        <!-- mis-encuestas.js llena esto: una tarjeta por encuesta del
+             usuario, o el estado vacío si todavía no ha creado ninguna -->
+        <div id="lista-mis-encuestas" class="grid-mis-encuestas">
+            <p class="texto-vacio">Cargando...</p>
+        </div>
+    </main>
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/mis-encuestas.js"></script>
+</body>
+</html>

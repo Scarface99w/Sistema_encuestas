@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuestas disponibles — Encuestas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="auth-logo sidebar-logo">
+            <span class="auth-logo-icon"></span>
+            <span class="auth-logo-texto">Encuestas</span>
+        </a>
+
+        <p class="sidebar-seccion">Explorar encuestas</p>
+        <nav>
+            <a href="index.html" class="sidebar-item sidebar-item-activo">
+                <span class="sidebar-punto sidebar-punto-activo"></span>
+                Todas las encuestas
+            </a>
+        </nav>
+
+        <!-- Oculto por defecto (display:none inline) para no mostrarlo
+             ni un instante mientras el JS todavía no sabe si hay
+             sesión; cargarSesion() lo muestra solo si corresponde. -->
+        <div id="seccion-mis-encuestas" style="display: none;">
+            <p class="sidebar-seccion">Mis encuestas</p>
+            <nav>
+                <a href="mis-encuestas.html" class="sidebar-item">
+                    <span class="sidebar-punto"></span>
+                    Panel de creador
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="contenido">
+        <header class="contenido-header">
+            <div>
+                <h1>Encuestas disponibles</h1>
+                <p class="contenido-subtexto">Explora y responde encuestas publicadas por la comunidad.</p>
+            </div>
+
+            <!-- cargarSesion() llena esto: botones de login/registro
+                 o el avatar del usuario, según corresponda -->
+            <div id="zona-sesion" class="zona-sesion"></div>
+        </header>
+
+        <!-- cargarEncuestas() llena esto con una tarjeta por encuesta -->
+        <div id="lista-encuestas" class="grid-encuestas"></div>
+    </main>
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/explorar.js"></script>
+</body>
+</html>
